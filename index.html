@@ -62,11 +62,11 @@ h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;lin
 h2{font-size:clamp(36px,5vw,54px);color:var(--marinho)}h3{font-size:26px;color:var(--marinho)}
 p{margin:0}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Figtree,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--laranjaD)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 Figtree,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--laranjaD)}
 .eyebrow:before{content:"";width:22px;height:3px;border-radius:3px;background:var(--laranja)}
 .lead{font-size:19px;color:var(--suave);max-width:60ch}
 .sec{padding:96px 0}.sec-h{display:grid;gap:14px;margin-bottom:44px;max-width:760px;align-content:start}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:8px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:#fff;padding:0;border-radius:8px;z-index:99}.skip:focus{width:auto;height:auto;padding:10px 14px;clip-path:none}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* botões */
@@ -93,6 +93,26 @@ header.hd.sc{border-color:var(--linha)}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .logo{display:flex;align-items:center;text-decoration:none}.logo svg{width:206px;height:auto}
 nav.mn{display:flex;align-items:center;gap:26px}
+.logo{margin-right:auto}
+section[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
+.menu-bt{display:none;width:46px;height:46px;flex:none;border-radius:12px;border:2px solid var(--marinho);color:var(--marinho);background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.menu-bt i{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;position:relative;transition:background .2s}
+.menu-bt i::before,.menu-bt i::after{content:"";position:absolute;left:0;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s}
+.menu-bt i::before{top:-7px}.menu-bt i::after{top:7px}
+.menu-bt[aria-expanded="true"] i{background:transparent}
+.menu-bt[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
+.menu-bt[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
+.menu{position:fixed;left:0;right:0;top:var(--hh,77px);bottom:0;z-index:39;background:var(--gelo);padding:10px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.menu.on{opacity:1;visibility:visible}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;text-decoration:none;font-weight:600;font-size:18px;color:var(--tinta);border-bottom:1px solid var(--linha)}
+.menu li a svg{color:var(--tealD)}
+.menu .m-fam{margin-top:22px;font:700 14px/1.2 Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.menu .m-bts{display:grid;gap:10px;margin-top:22px}.menu .m-bts .btn{min-height:52px;width:100%}
+.menu .btn-wa{border:2px solid var(--linha)}
+html.menu-on,body.menu-on{overflow:hidden}
+body.menu-on header.hd{position:fixed;left:0;right:0;top:0}
+body.menu-on .mbar{display:none!important}
 nav.mn a{text-decoration:none;font-weight:600;font-size:15.5px;color:var(--tinta);padding:10px 0}
 nav.mn a:hover{color:var(--tealD)}
 nav.mn .btn{min-height:46px;padding:0 20px;color:var(--marinhoD)}
@@ -143,7 +163,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px sol
 .seg .id{font-size:14px;font-weight:600;color:var(--tealD)}
 .seg p{font-size:15.5px;color:var(--suave);flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:12.5px;font-weight:700;background:var(--nuvem);color:var(--marinho);padding:5px 10px;border-radius:999px}
+.tags span{font-size:14px;font-weight:700;background:var(--nuvem);color:var(--marinho);padding:5px 10px;border-radius:999px}
 .seg a.more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--laranjaD);text-decoration:none;min-height:44px}
 .seg a.more:hover{text-decoration:underline}
 .plus{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
@@ -166,7 +186,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px sol
 .nums div{background:var(--nuvem);border-radius:16px;padding:18px 16px}
 .nums b{display:block;font:700 42px/1 "Barlow Condensed",sans-serif;color:var(--marinho)}
 .nums span{font-size:14px;color:var(--suave)}
-.src{font-size:13px;color:var(--suave);margin-top:10px}
+.src{font-size:14px;color:var(--suave);margin-top:10px}
 .est{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .est div{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--linha);background:var(--gelo)}
 .est svg{width:48px;height:48px}.est b{display:block;font-size:16.5px;color:var(--marinho);line-height:1.25}.est span{font-size:14.5px;color:var(--suave)}
@@ -174,7 +194,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px sol
 .vida{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
 .card{border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:280px;position:relative;overflow:hidden}
 .card svg.i{width:72px;height:72px}
-.card .k{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.card .k{font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
 .card h3{margin-top:8px}
 .card p{margin-top:10px;font-size:15.5px}
 .c1{background:var(--amarelo);color:var(--marinhoD)}.c1 h3{color:var(--marinhoD);font-size:32px}
@@ -195,7 +215,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px sol
 .docs li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15.5px}
 .docs li:before{content:"";width:20px;height:20px;margin-top:3px;border-radius:6px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .docs .lei{background:var(--marinho);color:#fff}.docs .lei h3{color:#fff}.docs .lei p{color:#D6E1F2;font-size:15.5px;margin-top:10px}
-.note{font-size:13.5px;color:var(--suave);margin-top:14px}
+.note{font-size:14px;color:var(--suave);margin-top:14px}
 /* formulário */
 .vis .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
 .vis .side{position:sticky;top:110px;display:grid;gap:18px}
@@ -256,38 +276,42 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;min-height:36px;ali
 footer ul{list-style:none;margin:0;padding:0}
 footer .lg svg{width:190px}
 footer .legal a.eq{color:#B9C7DC;font-weight:400}
-footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
 /* barra fixa no celular */
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;gap:10px;background:rgba(11,31,73,.96);padding:10px;border-radius:20px;box-shadow:0 16px 40px -10px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}
 .mbar.on{transform:none}
 .mbar .btn{flex:1;min-height:50px;font-size:15.5px;padding:0 12px}
 @media (max-width:1080px){
 nav.mn a:not(.btn){display:none}
+.menu-bt{display:inline-flex}
 .hero .wrap{grid-template-columns:1fr;gap:40px}
 .art{max-width:520px;margin-inline:auto;width:100%}
 .segs{grid-template-columns:repeat(2,1fr)}.segs .seg:last-child{grid-column:1/-1}
-.esc .grid,.vis .grid,.faq,.loc .grid{grid-template-columns:1fr;gap:36px}
+.esc .grid,.vis .grid,.faq,.loc .grid{grid-template-columns:minmax(0,1fr);gap:36px}
 .vis .side{position:static}
 .vida{grid-template-columns:1fr 1fr}.vida .c1{grid-column:1/-1}
 .steps{grid-template-columns:1fr 1fr}
 footer .grid{grid-template-columns:1fr 1fr}
 }
+@media (min-width:1081px){.menu{display:none}}
+@media (max-width:420px){nav.mn{display:none}}
 @media (max-width:720px){
 body{font-size:16.5px}
 .sec{padding:72px 0}.sec-h{margin-bottom:32px}
 .wrap{width:calc(100% - 32px)}
-.topbar .tl a.hide-s{display:none}.topbar .wrap{font-size:14px}.topbar .wrap>span:first-child{font-size:13px}
+.topbar .tl a.hide-s{display:none}.topbar .wrap{font-size:14px}.topbar .wrap>span:first-child{font-size:14px}
 .logo svg{width:168px}
-nav.mn .btn{min-height:44px;padding:0 16px;font-size:15px}
+nav.mn .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}
+.hd .wrap{gap:10px}
 .hero .wrap{padding:44px 0 80px}
 .hero p.sub{font-size:17.5px}
 .hero .ctas .btn{flex:1 1 100%}
-.b1{left:-6px;top:28px}.b2{right:-6px;bottom:20px}.badge{max-width:200px;font-size:13.5px;padding:10px 12px}.badge svg{width:32px;height:32px}
+.b1{left:-6px;top:28px}.b2{right:-6px;bottom:20px}.badge{max-width:200px;font-size:14px;padding:10px 12px}.badge svg{width:32px;height:32px}
 .arch{padding:44px 18px 0}
 .calc .box{grid-template-columns:1fr;padding:24px 20px;gap:16px}.calc .box>svg{display:none}
 .calc form{flex-wrap:wrap}.calc form .fld{flex:1 1 100%}.calc input{width:100%}.calc form .btn{flex:1 1 100%}
-.segs,.plus,.est,.vida,.steps,.docs,.row,.nums{grid-template-columns:1fr}
-.nums{grid-template-columns:repeat(3,1fr)}.nums b{font-size:34px}
+.segs,.plus,.est,.vida,.steps,.docs,.row,.nums{grid-template-columns:minmax(0,1fr)}
+.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums b{font-size:34px}
 .plus>div{grid-template-columns:56px 1fr;padding:22px}.plus svg{width:52px;height:52px}
 .kid{grid-template-columns:1fr 1fr}.kid .fn{grid-column:1/-1}.kid .x{grid-column:2;justify-self:end}
 form.f{padding:22px 18px}
@@ -300,6 +324,7 @@ footer .grid{grid-template-columns:1fr}
 @media (max-width:420px){
 .kid{grid-template-columns:1fr}.kid .x{grid-column:1;justify-self:end}
 }
+@media (max-width:340px){.nums div{padding:14px 10px}.nums b{font-size:28px}}
 </style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"School","@id":"https://dombosco-eta.vercel.app/#escola","name":"Colégio Dom Bosco Vila Matilde","url":"https://dombosco-eta.vercel.app/","image":"https://dombosco-eta.vercel.app/og-image.png","logo":"https://dombosco-eta.vercel.app/og-image.png","description":"Escola particular na Vila Matilde, zona leste de São Paulo, da educação infantil ao ensino médio e pré-vestibular. Turmas de manhã e à tarde, período integral e aulas extras. Agende sua visita.","telephone":"+55 11 4327-7727","address":{"@type":"PostalAddress","streetAddress":"Rua Atuaí, 691","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"03646-000","addressCountry":"BR"},"areaServed":["Vila Matilde","Vila Esperança","Penha","Artur Alvim","Carrão"],"hasMap":"https://www.google.com/maps/search/?api=1&query=Col%C3%A9gio%20Dom%20Bosco%20Vila%20Matilde%2C%20Rua%20Atua%C3%AD%20691%2C%20S%C3%A3o%20Paulo%20SP","sameAs":["https://www.instagram.com/colegiodomboscovilamatilde/","https://www.facebook.com/colegiodomboscovilamatilde/"],"legalName":"Centro Educacional Geraldo Paiva - IEGP Ltda","taxID":"18.282.985/0001-50"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual o valor da mensalidade em 2027?","acceptedAnswer":{"@type":"Answer","text":"Depende da série e do período. A secretaria passa os valores de 2027, o material didático e o uniforme na visita ou pelo WhatsApp, por escrito. Pela Lei 9.870/99, o contrato, os valores e o número de vagas por turma ficam disponíveis para consulta antes do fim do prazo de matrícula."}},{"@type":"Question","name":"Em que série meu filho entra?","acceptedAnswer":{"@type":"Answer","text":"Para quem vai começar a estudar, vale a data de corte de 31 de março: a criança entra na série da idade que tiver completado até essa data. Use a calculadora no começo da página. Para quem já estuda, vale a série em que a criança está agora. A secretaria confirma na visita."}},{"@type":"Question","name":"Tem período integral?","acceptedAnswer":{"@type":"Answer","text":"Sim. Na visita, a escola apresenta os horários, as refeições incluídas e as atividades do contraturno."}},{"@type":"Question","name":"Quais são as aulas extras?","acceptedAnswer":{"@type":"Answer","text":"As aulas extras acontecem no contraturno. A lista de modalidades e horários de 2027 é apresentada na visita."}},{"@type":"Question","name":"Qual é o material didático?","acceptedAnswer":{"@type":"Answer","text":"A escola trabalha com o material do Sistema de Ensino Dom Bosco, com coleções da educação infantil ao pré-vestibular."}},{"@type":"Question","name":"Tem Fundamental II à tarde?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Fundamental II tem turmas no período da tarde."}},{"@type":"Question","name":"Como é a alimentação?","acceptedAnswer":{"@type":"Answer","text":"A escola tem refeitório e conta com nutricionista na equipe. O cardápio e o que está incluído em cada período são apresentados na visita."}},{"@type":"Question","name":"Preciso levar meu filho na visita?","acceptedAnswer":{"@type":"Answer","text":"Não é obrigatório. Muitas famílias fazem a primeira visita só com os responsáveis e voltam com a criança depois. Se quiser levar, avise no formulário."}}]}]</script>
 </head>
@@ -321,7 +346,14 @@ footer .grid{grid-template-columns:1fr}
   <a href="#segmentos">Segmentos</a><a href="#escola">A escola</a><a href="#matricula">Matrícula 2027</a><a href="#duvidas">Dúvidas</a><a href="#local">Como chegar</a>
   <a class="btn btn-or" href="#visita">Agendar visita</a>
  </nav>
+  <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
 </div></header>
+<div class="menu" id="menu" aria-label="Menu">
+ <ul><li><a href="#segmentos">Segmentos<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#escola">A escola<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#matricula">Matrícula 2027<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#duvidas">Dúvidas<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#local">Como chegar<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+ <p class="m-fam">Famílias</p>
+ <ul><li><a href="https://alunodombosco.vercel.app/">Portal do Aluno e da Família<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://minhasfaturas.educbank.com.br/" target="_blank" rel="noopener">Boleto e área financeira<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="tel:+551143277727">(11) 4327-7727<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+ <div class="m-bts"><a class="btn btn-or" href="#visita">Agendar visita</a><a class="btn btn-wa" href="#visita" data-wa="geral"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp</a></div>
+</div>
 
 <main id="conteudo">
 <section class="hero" id="topo"><div class="wrap">
@@ -564,6 +596,17 @@ if("IntersectionObserver" in window){
  new IntersectionObserver(function(es){pastHero=!es[0].isIntersecting;sync()}).observe(document.querySelector(".hero .ctas"));
  new IntersectionObserver(function(es){atForm=es.some(function(x){return x.isIntersecting});sync()},{threshold:.05}).observe(document.getElementById("f"));
 }
+// menu do celular (modelo menu-celular.html): trava a página por trás, fecha no X, no Esc, no link e ao alargar
+(function(){var bt=document.querySelector(".menu-bt"),m=document.getElementById("menu"),hd=document.querySelector("header.hd"),H=document.documentElement;if(!bt||!m)return;
+function alt(){H.style.setProperty("--hh",hd.getBoundingClientRect().height+"px")}
+var Y=0,trav=false;function trava(on){var st=document.body.style;
+if(on&&!trav){trav=true;Y=window.scrollY;H.classList.add("menu-on");st.position="fixed";st.top=(-Y)+"px";st.left="0";st.right="0";st.width="100%"}
+else if(!on&&trav){trav=false;H.classList.remove("menu-on");st.position=st.top=st.left=st.right=st.width="";window.scrollTo({top:Y,left:0,behavior:"instant"})}}
+function set(on){if(on)alt();m.classList.toggle("on",on);document.body.classList.toggle("menu-on",on);trava(on);bt.setAttribute("aria-expanded",on);bt.setAttribute("aria-label",on?"Fechar menu":"Abrir menu")}
+bt.addEventListener("click",function(){set(!m.classList.contains("on"))});
+m.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+addEventListener("resize",function(){if(innerWidth>1080)set(false);alt()});alt()})();
 // abertura com a marca: some quando a página carrega (mínimo 1,5 s, máximo 2,8 s); uma vez por sessão
 (function(){var el=document.getElementById("intro"),h=document.documentElement;if(!el){h.classList.add("pronto");return}if(h.classList.contains("sem-intro")){el.remove();h.classList.add("pronto");return}
 try{sessionStorage.setItem("dbs-intro","1")}catch(_){}
