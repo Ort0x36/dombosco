@@ -13,6 +13,8 @@ var WA_BIO = "(11) 93386-1818"; // número da bio do Instagram (confirmar se é 
 var INSTAGRAM = "https://www.instagram.com/colegiodomboscovilamatilde/";
 var FACEBOOK = "https://www.facebook.com/colegiodomboscovilamatilde/";
 var BOLETO = "https://minhasfaturas.educbank.com.br/";
+var PORTAL_FAMILIA = "https://alunodombosco.vercel.app/"; // na implantação: dominio-da-escola/portal
+var PORTAL_EQUIPE = "https://portaldombosco.vercel.app/"; // na implantação: dominio-da-escola/equipe
 var ADDR = "R. Atuaí, 691", BAIRRO = "Vila Matilde", CEP = "03646-000";
 var MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Colégio Dom Bosco Vila Matilde, Rua Atuaí 691, São Paulo SP");
 var WAZE = "https://waze.com/ul?q=" + encodeURIComponent("Rua Atuaí 691, São Paulo") + "&navigate=yes";
@@ -131,7 +133,11 @@ p{margin:0}
 .topbar{background:var(--marinhoD);color:#DCE6F5;font-size:14px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
 .topbar a{color:#fff;text-decoration:none;font-weight:600}.topbar a:hover{text-decoration:underline}
-.topbar .tl{display:flex;gap:18px;flex-wrap:wrap}
+.topbar .tl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.topbar .tl a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.topbar .tl-portal{gap:6px;color:var(--amarelo)!important}
+@media (max-width:1180px){.topbar .tl-portal .lg-s{display:none}}
+@media (max-width:480px){.topbar .wrap>span:first-child{display:none}.topbar .tl{flex:1;justify-content:space-between;flex-wrap:nowrap}}
 .topbar b{color:var(--amarelo)}
 header.hd{position:sticky;top:0;z-index:40;background:rgba(244,248,251,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 header.hd.sc{border-color:var(--linha)}
@@ -310,6 +316,7 @@ footer h2{color:#fff;font:700 15px Figtree,sans-serif;margin:0 0 12px;letter-spa
 footer a{color:#fff;text-decoration:none;display:inline-flex;min-height:36px;align-items:center}footer a:hover{text-decoration:underline}
 footer ul{list-style:none;margin:0;padding:0}
 footer .lg svg{width:190px}
+footer .legal a.eq{color:#B9C7DC;font-weight:400}
 footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
 
 /* barra fixa no celular */
@@ -332,7 +339,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
  body{font-size:16.5px}
  .sec{padding:72px 0}.sec-h{margin-bottom:32px}
  .wrap{width:calc(100% - 32px)}
- .topbar .tl a.hide-s{display:none}.topbar .wrap{font-size:13px}
+ .topbar .tl a.hide-s{display:none}.topbar .wrap{font-size:14px}.topbar .wrap>span:first-child{font-size:13px}
  .logo svg{width:168px}
  nav.mn .btn{min-height:44px;padding:0 16px;font-size:15px}
  .hero .wrap{padding:44px 0 80px}
@@ -415,7 +422,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <aside class="topbar" aria-label="Matrículas e acesso rápido"><div class="wrap">
  <span><b>Matrículas 2027 abertas.</b> Agende uma visita.</span>
- <span class="tl"><a href="tel:${PHONE_TEL}" class="hide-s">${PHONE}</a><a href="${BOLETO}" target="_blank" rel="noopener">Boleto</a><a href="${INSTAGRAM}" target="_blank" rel="noopener" class="hide-s">Instagram</a></span>
+ <span class="tl"><a href="tel:${PHONE_TEL}" class="hide-s">${PHONE}</a><a class="tl-portal" href="${PORTAL_FAMILIA}"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 10a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 10 10Zm-6 6.4c.6-3 3-4.6 6-4.6s5.4 1.6 6 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Portal do Aluno<span class="lg-s"> e da Família</span></span></a><a href="${BOLETO}" target="_blank" rel="noopener">Boleto</a><a href="${INSTAGRAM}" target="_blank" rel="noopener" class="hide-s">Instagram</a></span>
 </div></aside>
 <header class="hd" id="hd"><div class="wrap">
  <a class="logo" href="#topo" aria-label="Colégio Dom Bosco Vila Matilde, início">${DB.lockup('width="206" height="56"')}</a>
@@ -554,10 +561,10 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
  <div class="grid">
   <div class="lg">${DB.lockup('width="190" height="52"', { ink: "#fff", ink2: C.tealL, sub: C.amarelo, dA: C.tealL, dB: "#9BE6E3" })}<p style="margin-top:14px">Educação infantil, fundamental, médio e pré-vestibular na Vila Matilde.</p></div>
   <div><h2>Contato</h2><ul><li><a href="tel:${PHONE_TEL}">${PHONE}</a></li><li><a href="#visita" data-wa="geral">WhatsApp</a></li><li><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li></ul></div>
-  <div><h2>Famílias</h2><ul><li><a href="${BOLETO}" target="_blank" rel="noopener">Boleto e área financeira</a></li><li><a href="#matricula">Matrícula 2027</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+  <div><h2>Famílias</h2><ul><li><a href="${PORTAL_FAMILIA}">Portal do Aluno e da Família</a></li><li><a href="${BOLETO}" target="_blank" rel="noopener">Boleto e área financeira</a></li><li><a href="#matricula">Matrícula 2027</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
   <div><h2>Endereço</h2><p>${ADDR}<br>${BAIRRO}, São Paulo, SP<br>CEP ${CEP}</p></div>
  </div>
- <div class="legal"><span>Centro Educacional Geraldo Paiva (IEGP) · CNPJ 18.282.985/0001-50</span><span>Site desenvolvido por <a href="https://www.instagram.com/sentiero.ai/" target="_blank" rel="noopener"><strong>Sentiero AI</strong></a></span></div>
+ <div class="legal"><span>Centro Educacional Geraldo Paiva (IEGP) · CNPJ 18.282.985/0001-50 · <a class="eq" href="${PORTAL_EQUIPE}" rel="nofollow">Área da equipe</a></span><span>Site desenvolvido por <a href="https://www.instagram.com/wxrtiz/" target="_blank" rel="noopener"><strong>Sentiero AI</strong></a></span></div>
 </div></footer>
 
 <nav class="mbar" id="mbar" aria-label="Ações rápidas"><a class="btn btn-or" href="#visita">Agendar visita</a><a class="btn btn-wa" href="#visita" data-wa="geral">${waIcon} WhatsApp</a></nav>
