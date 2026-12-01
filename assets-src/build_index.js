@@ -276,6 +276,7 @@ legend{font-weight:700;font-size:14px;margin-bottom:8px;color:var(--marinho);pad
 .send{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .send .btn{min-height:56px;font-size:17px}
 .wn{font-size:14px;color:var(--suave)}
+.pportal{font-size:15px}.pportal a{display:inline-block;padding:10px 0;color:var(--marinho);font-weight:700;text-underline-offset:3px}
 .err{color:#B42318;font-size:14px;font-weight:600}
 
 /* faq */
@@ -523,6 +524,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
   <label class="ck"><input type="checkbox" id="lgpd" required><span>Autorizo a escola a usar estes dados para responder sobre a visita e a matrícula.</span></label>
   <div class="send"><button class="btn btn-or" type="submit">${waIcon} Enviar pelo WhatsApp</button><span class="wn" id="wn"></span></div>
   <p class="err" id="ferr" role="alert"></p>
+  ${PREVIEW ? '<p class="pportal" id="pportal" hidden><a id="pportal-a" href="https://portaldombosco.vercel.app/" target="_blank" rel="noopener">Prévia: veja como esse pedido chega no portal da secretaria</a></p>' : ''}
  </form>
 </div></div></section>
 
@@ -645,6 +647,10 @@ document.getElementById("f").addEventListener("submit",function(e){e.preventDefa
  var o=document.getElementById("orig").value;if(o)m+="\\nConheci a escola por: "+o;
  var ob=document.getElementById("obs").value.trim();if(ob)m+="\\nDúvida: "+ob;
  track("visita_enviada",{alunos:al.length,periodo:val("per"),origem:o||"nao_informado"});openWA(m);
+ // prévia: o mesmo pedido aberto no portal da secretaria (portaldombosco.vercel.app), como "Interessado, origem: site"
+ var pp=document.getElementById("pportal");if(pp){var fl=[];document.querySelectorAll(".kid").forEach(function(k){var nm=k.querySelector(".knm").value.trim(),dn=k.querySelector(".kn").value,s=k.querySelector(".ks").value;if(nm||dn||s)fl.push({nome:nm,serie:s,nasc:dn})});
+  var j=JSON.stringify({resp:resp,filhos:fl,periodo:val("per"),dia:val("dia"),horario:val("hor"),origem:o,duvida:ob,lgpd:true});
+  document.getElementById("pportal-a").href="https://portaldombosco.vercel.app/#/matriculas?lead="+btoa(unescape(encodeURIComponent(j))).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");pp.hidden=false}
 });
 document.querySelectorAll("[data-wa]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();track("clique_whatsapp",{local:a.closest("section,footer,nav")?((a.closest("section,footer,nav").id)||a.closest("section,footer,nav").className):""});
  openWA("Olá! Gostaria de saber mais sobre as matrículas 2027 no Colégio Dom Bosco Vila Matilde.")})});
