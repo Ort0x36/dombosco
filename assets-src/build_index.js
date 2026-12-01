@@ -98,7 +98,29 @@ var ld = [{
 }];
 
 // ---------- CSS ----------
-var css = `
+var css = `/* abertura com a marca (modelo abertura-marca.html): o monograma DB monta e a mochila atravessa a barra */
+#intro{display:none}
+.js #intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--marinhoD);color:#fff;transition:transform .7s cubic-bezier(.75,0,.2,1),visibility 0s .7s}
+.sem-intro #intro{display:none!important}
+.js:not(.sem-intro):not(.intro-fim) body{overflow:hidden}
+#intro.sai{transform:translateY(-100%);visibility:hidden}
+.in-c{display:grid;justify-items:center;gap:12px;width:min(320px,80vw);text-align:center}
+.in-s{width:150px;height:105px}
+.in-s svg{width:100%;height:100%;overflow:visible}
+.in-s svg>path{opacity:0;transform:translateY(24px);animation:inSobe .7s cubic-bezier(.2,.9,.3,1.2) forwards}
+.in-s svg>path:nth-of-type(2){animation-delay:.18s}.in-s svg>path:nth-of-type(3){animation-delay:.34s}
+@keyframes inSobe{to{opacity:1;transform:none}}
+.in-n{white-space:nowrap;font:700 clamp(32px,10vw,54px)/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.02em;opacity:0;animation:inFade .5s .45s forwards}
+.in-n span{color:var(--laranja)}
+.in-t{font:700 14px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#BFE9E7;opacity:0;animation:inFade .5s .6s forwards}
+@keyframes inFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.in-p{position:relative;width:100%;height:30px;margin-top:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.in-p i{position:absolute;inset:0;background:var(--laranja);opacity:.3;transform:scaleX(0);transform-origin:left;animation:inBarra 1.3s .2s cubic-bezier(.4,0,.2,1) forwards}
+.in-p .in-peca{position:absolute;top:2px;left:0;width:26px;height:26px;transform:translateX(-30px);animation:inPeca 1.3s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes inBarra{to{transform:scaleX(1)}}
+@keyframes inPeca{0%{transform:translateX(-30px) rotate(-10deg)}100%{transform:translateX(calc(min(320px,80vw) - 28px)) rotate(0deg)}}
+@media (prefers-reduced-motion:reduce){.js #intro{display:none}}
+
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 700;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
@@ -415,10 +437,17 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h){h.classList.add("js");try{if(sessionStorage.getItem("dbs-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("sem-intro")}catch(e){}setTimeout(function(){h.classList.add("sem-intro","intro-fim","pronto")},4000)})(document.documentElement)</script>
 <style>${css.replace(/\n\s*/g, "\n")}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in-c">
+ <div class="in-s">${DB.mono("", { dA: C.tealL, dB: "#9BE6E3" })}</div>
+ <div class="in-n">Colégio <span>Dom Bosco</span></div>
+ <div class="in-t">Vila Matilde · Matrículas 2027</div>
+ <div class="in-p"><i></i><svg class="in-peca" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 6V4.5a4 4 0 0 1 8 0V6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="4" y="6" width="18" height="18" rx="5" fill="#FF891C"/><rect x="8" y="14" width="10" height="7" rx="2" fill="#FFB21C"/><path d="M8 17h10" stroke="#B04F00" stroke-width="1.4"/></svg></div>
+</div></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <aside class="topbar" aria-label="Matrículas e acesso rápido"><div class="wrap">
  <span><b>Matrículas 2027 abertas.</b> Agende uma visita.</span>
@@ -673,6 +702,11 @@ if("IntersectionObserver" in window){
  new IntersectionObserver(function(es){pastHero=!es[0].isIntersecting;sync()}).observe(document.querySelector(".hero .ctas"));
  new IntersectionObserver(function(es){atForm=es.some(function(x){return x.isIntersecting});sync()},{threshold:.05}).observe(document.getElementById("f"));
 }
+// abertura com a marca: some quando a página carrega (mínimo 1,5 s, máximo 2,8 s); uma vez por sessão
+(function(){var el=document.getElementById("intro"),h=document.documentElement;if(!el){h.classList.add("pronto");return}if(h.classList.contains("sem-intro")){el.remove();h.classList.add("pronto");return}
+try{sessionStorage.setItem("dbs-intro","1")}catch(_){}
+var t0=performance.now(),foi=false;function sai(){if(foi)return;foi=true;setTimeout(function(){el.classList.add("sai");h.classList.add("intro-fim");setTimeout(function(){h.classList.add("pronto")},250);setTimeout(function(){el.remove()},900)},Math.max(0,1500-(performance.now()-t0)))}
+if(document.readyState==="complete")sai();else addEventListener("load",sai);setTimeout(sai,2800)})();
 })();
 </script>
 </body>
