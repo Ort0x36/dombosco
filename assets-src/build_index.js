@@ -81,7 +81,7 @@ var FAQ = [
 // ---------- Helpers ----------
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 var waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
-var arrow = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var arrow = '<svg class="ar" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // ---------- JSON-LD ----------
 var ld = [{
@@ -192,11 +192,12 @@ nav.mn .btn{min-height:46px;padding:0 20px;color:var(--marinhoD)}
 
 /* hero */
 .hero{background:var(--marinho);color:#fff;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(92,201,198,.28),rgba(92,201,198,0) 68%)}
-.hero:after{content:"";position:absolute;left:-120px;bottom:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,137,28,.22),rgba(255,137,28,0) 70%)}
+.hfx{position:absolute;inset:0;pointer-events:none}.hfx span{position:absolute;border-radius:50%}
+.hfx .g1{right:-180px;top:-200px;width:620px;height:620px;background:radial-gradient(circle,rgba(92,201,198,.28),rgba(92,201,198,0) 68%)}
+.hfx .g2{left:-120px;bottom:-260px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,137,28,.22),rgba(255,137,28,0) 70%)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:72px 0 88px}
 .chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,178,28,.14);color:var(--amarelo);border:1px solid rgba(255,178,28,.45);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;letter-spacing:.3px}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 0 rgba(255,178,28,.7);animation:pulse 2s infinite}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 0 rgba(255,178,28,.7);animation:pulse 2s 3}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,178,28,0)}100%{box-shadow:0 0 0 0 rgba(255,178,28,0)}}
 .hero h1{font-size:clamp(46px,6.6vw,84px);margin:22px 0 22px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--amarelo)}
@@ -409,7 +410,170 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
 @media (max-width:420px){
  .kid{grid-template-columns:1fr}.kid .x{grid-column:1;justify-self:end}
 }
-@media (max-width:340px){.nums div{padding:14px 10px}.nums b{font-size:28px}}
+@media (max-width:340px){.nums div{padding:14px 10px}.nums b{font-size:28px}.mbar{gap:8px;padding:8px}.mbar .btn{padding:0 8px;gap:6px}}
+
+/* ===== movimento: só transform e opacity, IntersectionObserver, nada em loop, tudo desligado com movimento reduzido (classe .mov vem do head) ===== */
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:45;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--laranja));transform:scaleX(0);transform-origin:left}
+body.menu-on .prog{display:none}
+header.hd{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .2s}
+header.hd.sc{box-shadow:0 12px 30px -20px rgba(11,31,73,.5)}
+@media (min-width:1081px){header.hd.hd-off{transform:translateY(-100%)}}
+nav.mn{position:relative}
+nav.mn a:not(.btn){transition:color .2s}
+nav.mn a.at{color:var(--tealD)}
+.mn-ind{position:absolute;left:0;bottom:4px;width:100px;height:3px;border-radius:3px;background:var(--laranja);transform-origin:left;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none}
+@media (max-width:1080px){.mn-ind{display:none}}
+
+/* botões: aperto, seta que anda, brilho que passa uma vez no hover */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn svg{flex:none}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+.btn .ar,.more .ar,.btn-wa svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.btn-or::after,.btn-dark::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+@media (hover:hover){
+ .btn:hover .ar,.more:hover .ar{transform:translateX(4px)}
+ .btn-or:hover::after,.btn-dark:hover::after{transform:translateX(110%);transition:transform .8s cubic-bezier(.3,.6,.2,1)}
+ .btn-wa:hover svg{transform:rotate(-12deg) scale(1.12)}
+}
+
+/* topo: entra depois da abertura, a escola "acorda" (sol sobe, mosaico monta, janelas acendem) */
+.hero h1 .w{display:inline-block}
+.mov .hi{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
+.mov:not(.pronto) .hi{opacity:0;transform:translate3d(0,22px,0)}
+.mov .hero h1 .w{transition:opacity .55s calc(var(--i)*.055s + .08s),transform .75s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*.055s + .08s)}
+.mov:not(.pronto) .hero h1 .w{opacity:0;transform:translate3d(0,.45em,0)}
+.arch .sol,.arch .mos{transform-box:fill-box;transform-origin:50% 100%}
+.mov .arch .sol{transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .3s,opacity .6s .3s}
+.mov:not(.pronto) .arch .sol{transform:translateY(30px);opacity:0}
+.mov .arch .mos{transition:transform .5s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.mov:not(.pronto) .arch .mos{transform:scaleY(0)}
+.mov .arch .luz{transition:opacity .3s var(--d)}
+.mov:not(.pronto) .arch .luz{opacity:0}
+.badge{transition:box-shadow .3s}
+
+/* entradas das seções (rv-on só depois da primeira rolagem, para quem não rola ver tudo) */
+.mov .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.16,.84,.24,1) var(--d,0s)!important}
+.mov.rv-on .rv:not(.vis){opacity:0;transform:translate3d(0,28px,0)}
+.mov.rv-on .rv.rv-l:not(.vis){transform:translate3d(-44px,0,0)}
+.mov.rv-on .rv.rv-r:not(.vis){transform:translate3d(44px,0,0)}
+.mov.rv-on .rv.rv-s:not(.vis){transform:translate3d(0,26px,0) scale(.95)}
+.eyebrow:before{transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .25s)}
+.mov.rv-on .eyebrow.rv:not(.vis):before{transform:scaleX(0)}
+
+/* segmentos: a trilha do aluno, a mochila da abertura anda da educação infantil ao vestibular */
+.segs-w{position:relative}
+.trilha{display:none}
+.tr-l{position:absolute;border-radius:4px;background:var(--linha)}
+.tr-l i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--laranja));transform:scaleX(0);transform-origin:left}
+.tr-d{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--gelo);border:3px solid #B9C7D8;transition:border-color .3s,background .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.tr-d.on{border-color:var(--teal);background:var(--teal);transform:scale(1.2)}
+.tr-m{position:absolute;left:0;top:0;width:32px;height:32px;margin:-17px 0 0 -16px;opacity:0;transition:opacity .3s;filter:drop-shadow(0 4px 6px rgba(11,31,73,.25))}
+.tr-m.on{opacity:1}
+@media (min-width:1081px){.mov .trilha{display:block;position:relative;height:46px;margin-bottom:8px}}
+@media (max-width:720px){.mov .segs-w{padding-left:40px}.mov .trilha{display:block;position:absolute;left:0;top:0;bottom:0;width:32px}.mov .tr-l i{background:linear-gradient(180deg,var(--teal),var(--laranja));transform:scaleY(0);transform-origin:top}}
+.seg{position:relative;overflow:hidden;isolation:isolate}
+.seg::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--laranja));transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.seg.on::after{transform:scaleX(1)}
+.seg::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(92,201,198,.18),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.seg>svg{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.mov .seg.on>svg{animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{45%{transform:scale(1.16) rotate(-6deg)}}
+@media (hover:hover){
+ .seg:hover::before{opacity:1}.seg:hover::after{transform:scaleX(1)}
+ .seg:hover>svg{transform:translateY(-4px) rotate(-6deg) scale(1.06)}
+}
+.plus>div{transition:transform .3s,box-shadow .3s}
+.plus svg{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+@media (hover:hover){.plus>div:hover{transform:translateY(-4px);box-shadow:var(--sh)}.plus>div:hover svg{transform:rotate(-10deg) scale(1.08)}}
+
+/* a escola: grifo na frase, números contando, estrutura em cascata */
+.quote .q em{background:linear-gradient(transparent 62%,rgba(255,178,28,.28) 62%,rgba(255,178,28,.28) 92%,transparent 92%) no-repeat 0 0/100% 100%}
+.mov .quote.rv .q em{transition:background-size 1s cubic-bezier(.6,0,.2,1) .6s}
+.mov.rv-on .quote.rv:not(.vis) .q em{background-size:0 100%}
+.nums b{font-variant-numeric:tabular-nums}
+.est>div{transition:transform .25s,background .25s,border-color .25s,box-shadow .25s}
+.est svg{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+@media (hover:hover){.est>div:hover{transform:translateY(-3px);background:#fff;border-color:var(--tealL);box-shadow:var(--sh)}.est>div:hover svg{transform:scale(1.12) rotate(-5deg)}}
+
+/* vida na escola: cartões com profundidade e o ícone que chega por último */
+.card{isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card.tilt{transition:transform .12s linear,box-shadow .4s}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card svg.i{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.mov .card.vis svg.i{animation:icoIn 1s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .45s) backwards}
+@keyframes icoIn{0%{transform:translateY(18px) scale(.6) rotate(-14deg);opacity:0}60%{transform:scale(1.12) rotate(6deg);opacity:1}}
+@media (hover:hover){.card:hover{box-shadow:0 30px 50px -28px rgba(11,31,73,.6)}.card:hover::after{opacity:1}.card:hover svg.i{transform:translateY(-6px) rotate(-6deg) scale(1.06)}}
+
+/* matrícula: os passos acendem em ordem, os documentos ganham o visto um a um */
+.step{transition:transform .3s,box-shadow .3s}
+.step:before{transition:color .6s calc(var(--d,0s) + .35s)}
+.step.vis:before{color:#FFD39E}
+.step svg{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+@media (hover:hover){.step:hover{transform:translateY(-4px);box-shadow:var(--sh)}.step:hover svg{transform:scale(1.1) rotate(-6deg)}}
+.docs li:before{transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.docs li:nth-child(1):before{transition-delay:.35s}.docs li:nth-child(2):before{transition-delay:.44s}.docs li:nth-child(3):before{transition-delay:.53s}.docs li:nth-child(4):before{transition-delay:.62s}.docs li:nth-child(5):before{transition-delay:.71s}.docs li:nth-child(6):before{transition-delay:.8s}
+.mov.rv-on .docs>.rv:not(.vis) li:before{transform:scale(0)}
+
+/* calculadora: a série aparece e a trilha mostra onde a criança entra */
+.res>div:first-child{flex:1 1 320px;min-width:0}
+.mov .res.on{animation:resIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes resIn{from{opacity:0;transform:translateY(-8px)}}
+.mov .serie.anim{animation:serIn .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes serIn{from{opacity:0;transform:translateY(.45em)}}
+.traj{position:relative;margin-top:16px;max-width:520px}
+.traj[hidden]{display:none}
+.tj-b{height:6px;border-radius:6px;background:#fff;overflow:hidden}
+.tj-b i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--laranja));transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tj-m{position:absolute;left:0;right:0;top:-7px;height:20px;transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tj-m:before{content:"";position:absolute;left:-10px;top:0;width:20px;height:20px;border-radius:50%;background:var(--laranja);border:3px solid #fff;box-sizing:border-box;box-shadow:0 2px 8px rgba(11,31,73,.3)}
+.traj ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:10px 0 0;padding:0;font-size:14px;font-weight:600;color:var(--suave);text-align:center;white-space:nowrap}
+.traj li:first-child{text-align:left}.traj li:last-child{text-align:right}
+.traj li.at{color:var(--marinho)}
+.tj-t{margin-top:8px;font-size:15px;font-weight:600;color:var(--marinho)}
+@media (max-width:560px){.traj li{visibility:hidden}.traj li.at{visibility:visible}}
+
+/* formulário: retorno a cada escolha */
+.fld label{transition:color .2s}.fld:focus-within>label{color:var(--tealD)}
+input,select,textarea{transition:border-color .2s}
+.opts span{transition:background .15s,border-color .15s,color .15s}
+@media (hover:hover){.opts span:hover{border-color:var(--teal)}}
+.mov .opts input:checked+span{animation:pick .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pick{40%{transform:scale(.93)}}
+.mov .kid{animation:kidIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes kidIn{from{opacity:0;transform:translateY(-10px)}}
+
+/* dúvidas */
+details{transition:border-color .25s,box-shadow .25s}
+summary{transition:color .2s}
+@media (hover:hover){details:hover{border-color:#B9C7D8}summary:hover{color:var(--tealD)}}
+details[open]{border-color:var(--tealL);box-shadow:var(--sh)}
+.mov details[open] p{animation:faqIn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}}
+
+/* como chegar: a rua se desenha, o pino cai no 691 e marca o lugar duas vezes */
+.mp-pin,.mp-ring{transform-box:fill-box;transform-origin:50% 100%}
+.mp-ring{transform-origin:center;opacity:0}
+.mp-rua{transform-box:fill-box;transform-origin:0 50%}
+.mov .map.rv .mp-rua{transition:transform 1.1s cubic-bezier(.6,0,.2,1) .3s}
+.mov .map.rv .mp-tx{transition:opacity .4s 1.1s}
+.mov .map.rv .mp-pin{transition:transform .8s cubic-bezier(.3,1.5,.5,1) .8s,opacity .25s .8s}
+.mov.rv-on .map.rv:not(.vis) .mp-rua{transform:scaleX(0)}
+.mov.rv-on .map.rv:not(.vis) .mp-tx{opacity:0}
+.mov.rv-on .map.rv:not(.vis) .mp-pin{transform:translateY(-80px);opacity:0}
+.mov .map.vis .mp-ring{animation:ring 1.6s ease-out 1.6s 2}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+
+/* chamada final: formas da marca em camadas */
+.fim .box{position:relative;overflow:hidden;isolation:isolate}
+.fim .fx{position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.fim .f1{width:360px;height:360px;right:-100px;top:-190px;background:rgba(255,255,255,.2)}
+.fim .f2{width:240px;height:240px;left:-80px;bottom:-140px;background:rgba(18,48,107,.08)}
+
+@media (max-width:720px){
+ .mov.rv-on .rv:not(.vis),.mov.rv-on .rv.rv-l:not(.vis),.mov.rv-on .rv.rv-r:not(.vis){transform:translate3d(0,20px,0)}
+}
+@media (prefers-reduced-motion:reduce){.prog{display:none}header.hd.hd-off{transform:none}}
 `;
 
 // ---------- HTML ----------
@@ -425,11 +589,17 @@ var mapa = '<svg viewBox="0 0 520 340" role="img" aria-label="Mapa ilustrado da 
   '<g fill="#132E66"><rect x="20" y="20" width="150" height="90" rx="8"/><rect x="200" y="20" width="120" height="90" rx="8"/><rect x="350" y="20" width="150" height="90" rx="8"/><rect x="20" y="140" width="150" height="80" rx="8"/><rect x="350" y="140" width="150" height="80" rx="8"/><rect x="20" y="250" width="150" height="70" rx="8"/><rect x="200" y="250" width="120" height="70" rx="8"/><rect x="350" y="250" width="150" height="70" rx="8"/></g>' +
   '<rect x="200" y="140" width="120" height="80" rx="8" fill="' + C.azul + '" stroke="' + C.amarelo + '" stroke-width="3"/>' +
   '<path d="M0 125h520M0 235h520M185 0v340M335 0v340" stroke="#2A4C8F" stroke-width="12"/>' +
-  '<path d="M0 125h520" stroke="' + C.tealL + '" stroke-width="12" opacity=".9"/>' +
-  '<text x="40" y="129.5" font-family="Figtree,sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#0B2150">RUA ATUAÍ</text>' +
-  '<g transform="translate(228 128)">' + DB.ICO.pin.replace(/<g /, '<g transform="scale(1)" ') + '</g>' +
+  '<path class="mp-rua" d="M0 125h520" stroke="' + C.tealL + '" stroke-width="12" opacity=".9"/>' +
+  '<text class="mp-tx" x="40" y="129.5" font-family="Figtree,sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#0B2150">RUA ATUAÍ</text>' +
+  '<circle class="mp-ring" cx="260" cy="182" r="12" fill="none" stroke="' + C.amarelo + '" stroke-width="3"/>' +
+  '<g transform="translate(228 128)"><g class="mp-pin">' + DB.ICO.pin.replace(/<g /, '<g transform="scale(1)" ') + '</g></g>' +
   '<text x="260" y="206" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="18" font-weight="700" fill="#fff">Nº 691</text>' +
   '</svg>';
+
+var nw = 0;
+function words(t) { return t.split(" ").map(function (x) { return '<span class="w" style="--i:' + (nw++) + '">' + x + '</span>'; }).join(" "); }
+var H1 = words("Da educação infantil ao ensino médio,") + ' <em>' + words("na Vila Matilde.") + '</em>';
+var MOCHILA = '<path d="M9 6V4.5a4 4 0 0 1 8 0V6" fill="none" stroke="' + C.marinho + '" stroke-width="2" stroke-linecap="round"/><rect x="4" y="6" width="18" height="18" rx="5" fill="#FF891C" stroke="' + C.marinhoD + '" stroke-width="1.4"/><rect x="8" y="14" width="10" height="7" rx="2" fill="#FFB21C"/><path d="M8 17h10" stroke="#B04F00" stroke-width="1.4"/>';
 
 function dayOpts() { return '<div class="opts days" id="dias"></div>'; }
 
@@ -462,7 +632,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(h){h.classList.add("js");try{if(sessionStorage.getItem("dbs-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("sem-intro")}catch(e){}setTimeout(function(){h.classList.add("sem-intro","intro-fim","pronto")},4000)})(document.documentElement)</script>
+<script>(function(h){h.classList.add("js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("mov")}catch(e){}try{if(sessionStorage.getItem("dbs-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("sem-intro")}catch(e){}setTimeout(function(){h.classList.add("sem-intro","intro-fim","pronto")},4000)})(document.documentElement)</script>
 <style>${css.replace(/\n\s*/g, "\n")}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -473,6 +643,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
  <div class="in-t">Vila Matilde · Matrículas 2027</div>
  <div class="in-p"><i></i><svg class="in-peca" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 6V4.5a4 4 0 0 1 8 0V6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="4" y="6" width="18" height="18" rx="5" fill="#FF891C"/><rect x="8" y="14" width="10" height="7" rx="2" fill="#FFB21C"/><path d="M8 17h10" stroke="#B04F00" stroke-width="1.4"/></svg></div>
 </div></div>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <aside class="topbar" aria-label="Matrículas e acesso rápido"><div class="wrap">
  <span><b>Matrículas 2027 abertas.</b> Agende uma visita.</span>
@@ -483,6 +654,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
  <nav class="mn" aria-label="Principal">
   <a href="#segmentos">Segmentos</a><a href="#escola">A escola</a><a href="#matricula">Matrícula 2027</a><a href="#duvidas">Dúvidas</a><a href="#local">Como chegar</a>
   <a class="btn btn-or" href="#visita">Agendar visita</a>
+  <span class="mn-ind" aria-hidden="true"></span>
  </nav>
   <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
 </div></header>
@@ -494,41 +666,44 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
 </div>
 
 <main id="conteudo">
-<section class="hero" id="topo"><div class="wrap">
+<section class="hero" id="topo"><div class="hfx" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div><div class="wrap">
  <div>
-  <span class="chip"><i></i>Matrículas 2027 abertas</span>
-  <h1>Da educação infantil ao ensino médio, <em>na Vila Matilde.</em></h1>
-  <p class="sub">Escola de bairro com material do Sistema de Ensino Dom Bosco, turmas de manhã e à tarde, período integral e aulas extras. Venha conhecer a escola por dentro.</p>
-  <div class="ctas">
+  <span class="chip hi"><i></i>Matrículas 2027 abertas</span>
+  <h1>${H1}</h1>
+  <p class="sub hi" style="--d:.5s">Escola de bairro com material do Sistema de Ensino Dom Bosco, turmas de manhã e à tarde, período integral e aulas extras. Venha conhecer a escola por dentro.</p>
+  <div class="ctas hi" style="--d:.62s">
    <a class="btn btn-or" href="#visita">Agendar uma visita ${arrow}</a>
    <a class="btn btn-wa" href="#visita" data-wa="geral">${waIcon} Falar no WhatsApp</a>
   </div>
-  <div class="facts">
+  <div class="facts hi" style="--d:.74s">
    <span>${DB.ico("capelo")}Infantil ao pré-vestibular</span>
    <span>${DB.ico("relogio")}Manhã, tarde e integral</span>
    <span>${DB.ico("pin")}${ADDR}, ${BAIRRO}</span>
   </div>
  </div>
  <div class="art">
-  <div class="arch">${DB.escola()}</div>
-  <div class="badge b1">${DB.ico("calendario")}<div><b>Visitas para 2027</b>Agende o dia pelo site</div></div>
-  <div class="badge b2">${DB.ico("trofeu")}<div><b>Ouro por equipes</b>Ginástica artística, Copa Pan-Americana 2026</div></div>
+  <div class="arch hi" style="--d:.15s">${DB.escola()}</div>
+  <div class="badge b1 hi" style="--d:1.25s">${DB.ico("calendario")}<div><b>Visitas para 2027</b>Agende o dia pelo site</div></div>
+  <div class="badge b2 hi" style="--d:1.45s">${DB.ico("trofeu")}<div><b>Ouro por equipes</b>Ginástica artística, Copa Pan-Americana 2026</div></div>
  </div>
 </div></section>
 
-<section class="calc" aria-labelledby="calc-t"><div class="wrap"><div class="box">
+<section class="calc" aria-labelledby="calc-t"><div class="wrap"><div class="box hi" style="--d:.85s">
  ${DB.ico("lampada")}
  <div><h2 id="calc-t">Em que série seu filho entra em 2027?</h2><p>Coloque a data de nascimento. A conta segue a data de corte de 31 de março.</p></div>
  <form id="calcf" novalidate>
   <div class="fld"><label for="nasc">Data de nascimento</label><input type="date" id="nasc" required min="2005-01-01"></div>
   <button class="btn btn-dark" type="submit">Ver a série</button>
  </form>
- <div class="res" id="res" role="status" aria-live="polite"><div><div class="serie" id="serie"></div><small id="serie-n"></small></div><a class="btn btn-or" href="#visita" id="res-go">Agendar visita para essa série ${arrow}</a></div>
+ <div class="res" id="res" role="status" aria-live="polite"><div><div class="serie" id="serie"></div><small id="serie-n"></small>
+  <div class="traj" id="traj" aria-hidden="true" hidden><div class="tj-b"><i id="tj-f"></i></div><span class="tj-m" id="tj-m"></span><ol><li>Infantil</li><li>Fund. I</li><li>Fund. II</li><li>Médio</li><li>Pré-vest.</li></ol></div>
+  <p class="tj-t" id="tj-t"></p></div><a class="btn btn-or" href="#visita" id="res-go">Agendar visita para essa série ${arrow}</a></div>
 </div></div></section>
 
 <section class="sec" id="segmentos"><div class="wrap">
  <div class="sec-h"><span class="eyebrow">Segmentos</span><h2>Uma escola para todas as fases</h2><p class="lead">A escola começou na educação infantil e cresceu junto com os alunos. Hoje acompanha a criança do primeiro dia de aula até o vestibular.</p></div>
- <div class="segs">${SEGMENTOS.map(seg).join("")}</div>
+ <div class="segs-w"><div class="trilha" aria-hidden="true"><div class="tr-l"><i></i></div>${SEGMENTOS.map(function () { return '<span class="tr-d"></span>'; }).join("")}<svg class="tr-m" viewBox="0 0 26 26">${MOCHILA}</svg></div>
+ <div class="segs">${SEGMENTOS.map(seg).join("")}</div></div>
  <div class="plus">
   <div class="p1">${DB.ico("relogio")}<div><h3>Período integral</h3><p>Para quem trabalha o dia todo: aula em um turno e atividades acompanhadas no outro. Horários e refeições são apresentados na visita.</p></div></div>
   <div class="p2">${DB.ico("bola")}<div><h3>Aulas extras</h3><p>Esporte, movimento e cultura no contraturno, com a quadra coberta da escola. As modalidades de 2027 são apresentadas na visita.</p></div></div>
@@ -544,7 +719,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
     <p>Nossa missão é formar cidadãos críticos, éticos e protagonistas, com uma educação que une o rigor acadêmico ao acolhimento socioemocional.</p>
     <div class="vals"><span>Acolhimento</span><span>Protagonismo juvenil</span><span>Excelência com propósito</span><span>Responsabilidade com o amanhã</span><span>Ética e respeito</span></div>
    </div>
-   <div class="nums"><div><b>484</b><span>alunos</span></div><div><b>29</b><span>professores</span></div><div><b>30</b><span>turmas</span></div></div>
+   <div class="nums"><div><b data-n="484">484</b><span>alunos</span></div><div><b data-n="29">29</b><span>professores</span></div><div><b data-n="30">30</b><span>turmas</span></div></div>
    <p class="src">Números do Censo Escolar 2025 (INEP).</p>
   </div>
   <div class="est">${ESTRUTURA.map(function (e) { return '<div>' + DB.ico(e[0]) + '<p><b>' + e[1] + '</b><span>' + e[2] + '</span></p></div>'; }).join("")}</div>
@@ -612,7 +787,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : ''}
  <div class="map">${mapa}</div>
 </div></section>
 
-<section class="fim"><div class="wrap"><div class="box">
+<section class="fim"><div class="wrap"><div class="box"><span class="fx f1" aria-hidden="true"></span><span class="fx f2" aria-hidden="true"></span>
  <div><h2>Vagas de 2027 são por turma</h2><p>Quanto antes você visita, mais opções de período e série encontra.</p></div>
  <div class="ctas"><a class="btn btn-dark" href="#visita">Agendar visita</a><a class="btn btn-wa" href="#visita" data-wa="geral">${waIcon} WhatsApp</a></div>
 </div></div></section>
@@ -657,7 +832,7 @@ function serie(iso){
  else if(a<=14)r={s:(a-5)+"º ano",seg:"fund2",n:"Ensino Fundamental II"};
  else if(a<=17)r={s:(a-14)+"ª série",seg:"medio",n:"Ensino Médio"};
  else r={s:"Pré-vestibular",seg:"prevest",n:"Para quem já concluiu ou está concluindo o médio"};
- r.label=r.s+(r.seg=="prevest"?"":" · "+r.n);return r;
+ r.a=a;r.label=r.s+(r.seg=="prevest"?"":" · "+r.n);return r;
 }
 var SEGN={infantil:"Educação Infantil",fund1:"Fundamental I",fund2:"Fundamental II",medio:"Ensino Médio",prevest:"Pré-vestibular"};
 
@@ -665,13 +840,22 @@ var SEGN={infantil:"Educação Infantil",fund1:"Fundamental I",fund2:"Fundamenta
 var lastCalc=null;
 document.getElementById("calcf").addEventListener("submit",function(e){e.preventDefault();
  var v=document.getElementById("nasc").value,r=serie(v),box=document.getElementById("res");
- if(!r){document.getElementById("serie").textContent="Coloque a data de nascimento";document.getElementById("serie-n").textContent="";box.classList.add("on");return}
- if(r.erro){document.getElementById("serie").textContent=r.erro;document.getElementById("serie-n").textContent="";box.classList.add("on");return}
+ var se=document.getElementById("serie");se.classList.remove("anim");void se.offsetWidth;se.classList.add("anim");
+ if(!r){se.textContent="Coloque a data de nascimento";document.getElementById("serie-n").textContent="";traj(null);box.classList.add("on");return}
+ if(r.erro){se.textContent=r.erro;document.getElementById("serie-n").textContent="";traj(null);box.classList.add("on");return}
  lastCalc={nasc:v,r:r};
  document.getElementById("serie").textContent="Em "+ANO+": "+r.s;
  document.getElementById("serie-n").textContent=(r.seg=="prevest"?r.n:r.n)+". Conta pela data de corte de 31 de março. Para quem já estuda, vale a série atual. A secretaria confirma na visita.";
- box.classList.add("on");track("calculo_serie",{segmento:r.seg});
+ box.classList.add("on");traj(r);track("calculo_serie",{segmento:r.seg});
 });
+// trilha da calculadora: marca a fase e diz o ano em que conclui o médio
+function traj(r){var t=document.getElementById("traj"),tt=document.getElementById("tj-t");
+ if(!r||r.erro){t.hidden=true;tt.textContent="";return}
+ var idx={infantil:0,fund1:1,fund2:2,medio:3,prevest:4}[r.seg],p=(idx+.5)/5,novo=t.hidden;t.hidden=false;
+ tt.textContent=r.a<=17?"Se continuar na escola, conclui o ensino médio em "+(ANO+17-r.a)+".":"";
+ t.querySelectorAll("li").forEach(function(li,i){li.classList.toggle("at",i==idx)});
+ function pos(){document.getElementById("tj-f").style.transform="scaleX("+p+")";document.getElementById("tj-m").style.transform="translateX("+(p*100)+"%)"}
+ if(novo){document.getElementById("tj-f").style.transform="scaleX(0)";document.getElementById("tj-m").style.transform="translateX(0)";requestAnimationFrame(function(){requestAnimationFrame(pos)})}else pos()}
 document.getElementById("res-go").addEventListener("click",function(){if(lastCalc){var k=document.querySelector(".kid");k.querySelector(".kn").value=lastCalc.nasc;fillSerie(k)}});
 
 // filhos (vários alunos no mesmo pedido)
@@ -745,6 +929,100 @@ bt.addEventListener("click",function(){set(!m.classList.contains("on"))});
 m.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
 addEventListener("resize",function(){if(innerWidth>1080)set(false);alt()});alt()})();
+
+// ===== movimento (desligado com movimento reduzido: sem a classe .mov nada fica escondido) =====
+(function(){var H=document.documentElement,mov=H.classList.contains("mov"),fino=matchMedia("(hover:hover) and (pointer:fine)").matches;
+var vh=innerHeight,sy=scrollY,docH=1,heroH=1,cel=innerWidth<=720;
+var prog=document.getElementById("prog"),hero=document.querySelector(".hero"),arch=document.querySelector(".arch"),b1=document.querySelector(".b1"),b2=document.querySelector(".b2"),g1=document.querySelector(".hfx .g1"),g2=document.querySelector(".hfx .g2");
+var nav=document.querySelector("nav.mn"),ind=document.querySelector(".mn-ind"),links=[].slice.call(document.querySelectorAll('nav.mn a[href^="#"]:not(.btn)'));
+var SPY=[["segmentos","segmentos"],["escola","escola"],["vida","escola"],["matricula","matricula"],["visita",""],["duvidas","duvidas"],["local","local"]],spyTop=[];
+var sw=document.querySelector(".segs-w"),tr=sw&&sw.querySelector(".trilha"),cards=sw?[].slice.call(sw.querySelectorAll(".seg")):[],dots=tr?[].slice.call(tr.querySelectorAll(".tr-d")):[],trl=tr&&tr.querySelector(".tr-l"),trf=trl&&trl.querySelector("i"),trm=tr&&tr.querySelector(".tr-m");
+var T={modo:"",top:0,pts:[]},fim=document.querySelector(".fim .box"),fimTop=0,f1=document.querySelector(".fim .f1"),f2=document.querySelector(".fim .f2");
+var px=0,py=0,lastY=sy,acc=0,ativo=null,hoverL=null,lpos={};
+
+// 1) entradas das seções
+function grupo(pai,filhos,passo,variante){document.querySelectorAll(pai).forEach(function(p){var l=filhos?p.querySelectorAll(filhos):[p];[].forEach.call(l,function(e,i){e.classList.add("rv");if(variante)e.classList.add(typeof variante=="function"?variante(i):variante);e.style.setProperty("--d",(i*passo).toFixed(2)+"s")})})}
+if(mov&&"IntersectionObserver" in window){
+ grupo(".sec-h",":scope>*",.1);grupo(".segs",".seg",.08);grupo(".plus",":scope>div",.1,function(i){return i?"rv-r":"rv-l"});
+ grupo(".quote",null,0,"rv-s");grupo(".nums",null,0);grupo(".src",null,0);grupo(".est",":scope>div",.05);
+ grupo(".vida",".card",.1,"rv-s");grupo(".steps",".step",.1);grupo(".docs",":scope>div",.12);
+ grupo(".vis .alt",null,0);grupo("form.f",null,.1);grupo("#duvidas details",null,0);
+ document.querySelectorAll("#duvidas details").forEach(function(e,i){e.style.setProperty("--d",(i*.05).toFixed(2)+"s")});
+ grupo(".loc .grid>div:first-child",":scope>*",.08);grupo(".map",null,.15,"rv-s");grupo(".fim .box",null,0,"rv-s");grupo("footer .grid",":scope>div",.08);
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add("vis");if(e.classList.contains("nums"))conta(e);
+  var d=parseFloat(e.style.getPropertyValue("--d"))||0;setTimeout(function(){e.classList.remove("rv")},2600+d*1000)})},{rootMargin:"0px 0px -6% 0px"});
+ document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+ function liga(){H.classList.add("rv-on");removeEventListener("scroll",liga);removeEventListener("wheel",liga);removeEventListener("touchmove",liga)}
+ setTimeout(function(){addEventListener("scroll",liga,{passive:true});addEventListener("wheel",liga,{passive:true});addEventListener("touchmove",liga,{passive:true})},60);
+}
+// números do Censo contando até o valor real
+function conta(box){box.querySelectorAll("[data-n]").forEach(function(b){var n=+b.dataset.n,t0=performance.now(),D=1300;
+ (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)})(t0)})}
+
+// 2) medidas (só no carregamento e quando a página muda de tamanho)
+function mede(){vh=innerHeight;cel=innerWidth<=720;docH=Math.max(1,document.documentElement.scrollHeight-vh);heroH=hero.offsetHeight+hero.offsetTop;
+ spyTop=SPY.map(function(s){var el=document.getElementById(s[0]);return el?el.getBoundingClientRect().top+scrollY:1e9});
+ lpos={};links.forEach(function(a){lpos[a.getAttribute("href")]={x:a.offsetLeft,w:a.offsetWidth}});
+ if(fim)fimTop=fim.getBoundingClientRect().top+scrollY;
+ if(tr&&mov){var cs=getComputedStyle(tr);T.modo=cs.display=="none"?"":(cs.position=="absolute"?"v":"h");T.top=sw.getBoundingClientRect().top+scrollY;
+  if(T.modo=="h")T.pts=cards.map(function(c){return {x:c.offsetLeft+c.offsetWidth/2,y:23}});
+  else if(T.modo=="v")T.pts=cards.map(function(c){return {x:16,y:c.offsetTop+52}});
+  if(T.modo){var a=T.pts[0],z=T.pts[T.pts.length-1];
+   dots.forEach(function(d,i){d.style.left=T.pts[i].x+"px";d.style.top=T.pts[i].y+"px"});
+   if(T.modo=="h"){trl.style.cssText="left:"+a.x+"px;width:"+(z.x-a.x)+"px;top:"+(a.y-2)+"px;height:4px"}
+   else{trl.style.cssText="left:"+(a.x-2)+"px;width:4px;top:"+a.y+"px;height:"+(z.y-a.y)+"px"}}}
+ quadro()}
+
+// 3) um quadro por rolagem: lê o scrollY e só escreve transform, opacity e classes
+var pedido=false;function agenda(){if(!pedido){pedido=true;requestAnimationFrame(function(){pedido=false;quadro()})}}
+function quadro(){sy=scrollY;
+ if(prog)prog.style.transform="scaleX("+Math.min(1,sy/docH).toFixed(4)+")";
+ // cabeçalho: sombra ao rolar; no computador some ao descer e volta ao subir
+ var dy=sy-lastY;lastY=sy;var hd=document.getElementById("hd"),off=hd.classList.contains("hd-off");
+ if(sy<600)off=false;else if(dy>0){acc=Math.max(0,acc)+dy;if(acc>80)off=true}else if(dy<0){acc=Math.min(0,acc)+dy;if(acc<-24)off=false}
+ if(document.body.classList.contains("menu-on")||hd.contains(document.activeElement))off=false;
+ hd.classList.toggle("hd-off",off);
+ // link do menu da seção atual
+ var at="";for(var i=0;i<SPY.length;i++)if(spyTop[i]<=sy+vh*.4)at=SPY[i][1];
+ if(at!==ativo){ativo=at;links.forEach(function(a){a.classList.toggle("at",a.getAttribute("href")=="#"+at)});linha()}
+ if(!mov)return;
+ // profundidade no topo: camadas em velocidades diferentes (rolagem) e um leve desvio com o mouse
+ if(sy<heroH+50){var k=Math.min(sy,heroH)*(cel?.5:1);
+  if(arch)arch.style.translate=(px*-6).toFixed(1)+"px "+(k*.06+py*-4).toFixed(1)+"px";
+  if(b1)b1.style.translate=(px*16).toFixed(1)+"px "+(k*-.1+py*10).toFixed(1)+"px";
+  if(b2)b2.style.translate=(px*-12).toFixed(1)+"px "+(k*.14+py*-8).toFixed(1)+"px";
+  if(g1)g1.style.translate=(px*-24).toFixed(1)+"px "+(k*.3+py*-16).toFixed(1)+"px";
+  if(g2)g2.style.translate=(px*20).toFixed(1)+"px "+(k*-.18+py*12).toFixed(1)+"px"}
+ // trilha dos segmentos
+ if(T.modo&&T.pts.length){var top=T.top-sy,a=T.pts[0],z=T.pts[T.pts.length-1],p,mx,my;
+  if(top<vh*1.2&&top>-sw.offsetHeight-vh*.2){
+   if(T.modo=="h"){p=Math.max(0,Math.min(1,(vh*.85-top)/(vh*.6)));mx=a.x+(z.x-a.x)*p;my=a.y;trf.style.transform="scaleX("+p.toFixed(4)+")"}
+   else{my=Math.max(a.y,Math.min(z.y,vh*.62-top));p=(my-a.y)/Math.max(1,z.y-a.y);mx=a.x;trf.style.transform="scaleY("+p.toFixed(4)+")"}
+   trm.style.transform="translate("+mx.toFixed(1)+"px,"+my.toFixed(1)+"px)";trm.classList.toggle("on",p>.002);
+   T.pts.forEach(function(q,i){var on=T.modo=="h"?mx>=q.x-2:my>=q.y-2;dots[i].classList.toggle("on",on);cards[i].classList.toggle("on",on)})}}
+ // chamada final: as formas andam em velocidades opostas
+ if(fim&&f1){var r=fimTop-sy-vh/2;if(Math.abs(r)<vh*1.5){f1.style.translate="0 "+(r*-.12).toFixed(1)+"px";f2.style.translate="0 "+(r*.08).toFixed(1)+"px"}}
+}
+// sublinhado que corre entre os links do menu
+function linha(){if(!ind)return;var h=hoverL||(ativo?"#"+ativo:""),q=lpos[h];
+ if(!q||!q.w){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.transform="translateX("+q.x+"px) scaleX("+(q.w/100)+")"}
+links.forEach(function(a){a.addEventListener("mouseenter",function(){hoverL=a.getAttribute("href");linha()});a.addEventListener("focus",function(){hoverL=a.getAttribute("href");linha()})});
+if(nav)nav.addEventListener("mouseleave",function(){hoverL=null;linha()});
+addEventListener("scroll",agenda,{passive:true});
+var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(mede,120)});
+if("ResizeObserver" in window)new ResizeObserver(function(){clearTimeout(rz);rz=setTimeout(mede,120)}).observe(document.body);
+addEventListener("load",mede);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mede);mede();
+
+if(!mov||!fino)return;
+// mouse: desvio do topo, luz que segue o cursor nos cartões e inclinação leve na vida da escola
+hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;agenda()});
+hero.addEventListener("pointerleave",function(){px=py=0;agenda()});
+document.querySelectorAll(".seg,.card").forEach(function(c){var tilt=c.classList.contains("card");
+ c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%");
+  if(tilt&&!c.classList.contains("rv")){c.classList.add("tilt");c.style.transform="perspective(900px) rotateX("+((.5-y)*6).toFixed(2)+"deg) rotateY("+((x-.5)*7).toFixed(2)+"deg) translateY(-4px)"}});
+ c.addEventListener("pointerleave",function(){if(tilt){c.classList.remove("tilt");c.style.transform=""}})});
+})();
 // abertura com a marca: some quando a página carrega (mínimo 1,5 s, máximo 2,8 s); uma vez por sessão
 (function(){var el=document.getElementById("intro"),h=document.documentElement;if(!el){h.classList.add("pronto");return}if(h.classList.contains("sem-intro")){el.remove();h.classList.add("pronto");return}
 try{sessionStorage.setItem("dbs-intro","1")}catch(_){}

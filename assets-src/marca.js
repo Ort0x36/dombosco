@@ -86,11 +86,15 @@ var DB = (function () {
 
   // Fachada ilustrada da escola (releitura do prédio azul da R. Atuaí). viewBox 0 0 360 300.
   function escola(attrs) {
-    var w = function (x, y, c) { return '<rect x="' + x + '" y="' + y + '" width="34" height="30" rx="3" fill="' + (c || "#CFE7FF") + '"/><path d="M' + (x + 17) + ' ' + y + 'v30M' + x + ' ' + (y + 15) + 'h34" fill="none" stroke-width="2"/>'; };
+    // janelas acesas: base azul + luz amarela por cima (class="luz"), para o site acender uma a uma; parado, o desenho é o mesmo
+    var nl = 0;
+    var w = function (x, y, c) { var aceso = c === "#FFE7B8"; return '<rect x="' + x + '" y="' + y + '" width="34" height="30" rx="3" fill="' + (aceso ? "#CFE7FF" : (c || "#CFE7FF")) + '"/>' +
+      (aceso ? '<rect class="luz" style="--d:' + (0.55 + 0.16 * nl++).toFixed(2) + 's" x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="31" height="27" rx="1.5" fill="#FFE7B8" stroke="none"/>' : '') +
+      '<path d="M' + (x + 17) + ' ' + y + 'v30M' + x + ' ' + (y + 15) + 'h34" fill="none" stroke-width="2"/>'; };
     var mos = "", cols = [C.laranja, C.amarelo, C.teal, "#E2483A", C.azul, C.amarelo, C.laranja, C.teal];
-    for (var i = 0; i < 8; i++) mos += '<rect x="' + (66 + i * 29) + '" y="214" width="25" height="18" rx="2" fill="' + cols[i] + '" stroke-width="2"/>';
+    for (var i = 0; i < 8; i++) mos += '<rect class="mos" style="--d:' + (0.35 + i * 0.06).toFixed(2) + 's" x="' + (66 + i * 29) + '" y="214" width="25" height="18" rx="2" fill="' + cols[i] + '" stroke-width="2"/>';
     return '<svg ' + (attrs || "") + ' viewBox="0 0 360 300" aria-hidden="true">' + g(
-      '<circle cx="300" cy="62" r="26" fill="' + C.amarelo + '"/>' +
+      '<circle class="sol" cx="300" cy="62" r="26" fill="' + C.amarelo + '"/>' +
       '<path d="M8 268c-4-26 4-46 18-54 12 12 14 34 6 54z" fill="#2FA86B"/>' +
       '<rect x="56" y="70" width="248" height="200" rx="6" fill="' + C.azul + '"/>' +
       '<path d="M48 70h264l-14-26H62z" fill="' + C.marinho + '"/>' +
